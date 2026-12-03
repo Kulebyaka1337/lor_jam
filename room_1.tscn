@@ -1,0 +1,118 @@
+[gd_scene load_steps=4 format=3 uid="uid://vtxk01ohkyyq"]
+
+[ext_resource type="Script" uid="uid://bwh6xymksa5fy" path="res://room_1.gd" id="1_3t5sg"]
+[ext_resource type="Texture2D" uid="uid://rtcj5dt5kd43" path="res://XQ2MYqsolI1uyKN9dcJskKNB97De6GfVE-duanvsnqs9_xY2lyuf3lUACuQ7yvlE0Qi9QDL1TC3UtoOvZOUYbkc1.jpg" id="2_4ikea"]
+[ext_resource type="PackedScene" uid="uid://dqlywgv2dvtel" path="res://lootitem.tscn" id="3_is5ow"]
+
+[node name="room1" type="Node2D" groups=["room_ui"]]
+script = ExtResource("1_3t5sg")
+
+[node name="Nicole" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Nicole"]
+position = Vector2(290, 314)
+scale = Vector2(0.13828126, 0.13177083)
+texture = ExtResource("2_4ikea")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TimeLabel" type="Label" parent="UI"]
+offset_left = 1025.0
+offset_top = 558.0
+offset_right = 1150.0
+offset_bottom = 640.0
+
+[node name="BagButton" type="Button" parent="UI"]
+offset_left = 110.0
+offset_top = 524.0
+offset_right = 268.0
+offset_bottom = 632.0
+text = "Bag"
+
+[node name="InventoryPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 319.0
+offset_top = 500.0
+offset_right = 822.0
+offset_bottom = 637.0
+
+[node name="SlotsGrid" type="GridContainer" parent="UI/InventoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 427.0
+offset_top = 180.0
+offset_right = -36.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="CauldronButton" type="Button" parent="UI"]
+offset_left = 26.0
+offset_top = 529.0
+offset_right = 101.0
+offset_bottom = 599.0
+text = "Котёл
+"
+
+[node name="CauldronPanel" type="Panel" parent="UI"]
+visible = false
+offset_left = 291.0
+offset_top = 530.0
+offset_right = 633.0
+offset_bottom = 621.0
+
+[node name="CauldronBagGrid" type="GridContainer" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = -4.0
+offset_top = 3.0
+offset_right = 46.0
+offset_bottom = 47.0
+columns = 3
+
+[node name="SelectedLabel" type="Label" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 683.0
+offset_top = -510.0
+offset_right = 801.0
+offset_bottom = -411.0
+
+[node name="BrewButton" type="Button" parent="UI/CauldronPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.012
+anchor_bottom = 0.044000003
+offset_left = 699.0
+offset_top = -390.0
+offset_right = 805.896
+offset_bottom = -343.004
+text = "Сварить!"
+
+[node name="ResultLabel" type="Label" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 678.0
+offset_top = -325.0
+offset_right = 818.0
+offset_bottom = -290.0
+
+[node name="LootItem" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 493.0
+offset_top = 332.0
+offset_right = 621.0
+offset_bottom = 460.0
+item_id = "ing_mush_acid"
+
+[node name="LootItem2" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 875.0
+offset_top = 286.0
+offset_right = 1003.0
+offset_bottom = 414.0
+
+[node name="LootItem3" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 696.0
+offset_top = 162.0
+offset_right = 824.0
+offset_bottom = 290.0
+item_id = "ing_body_cold"
