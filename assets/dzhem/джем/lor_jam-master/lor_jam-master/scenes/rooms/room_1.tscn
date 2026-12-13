@@ -1,0 +1,206 @@
+[gd_scene load_steps=4 format=3 uid="uid://vtxk01ohkyyq"]
+
+[ext_resource type="Script" uid="uid://bwh6xymksa5fy" path="res://scripts/rooms/room_1.gd" id="1_3t5sg"]
+[ext_resource type="Texture2D" uid="uid://rtcj5dt5kd43" path="res://assets/characters/XQ2MYqsolI1uyKN9dcJskKNB97De6GfVE-duanvsnqs9_xY2lyuf3lUACuQ7yvlE0Qi9QDL1TC3UtoOvZOUYbkc1.jpg" id="2_4ikea"]
+[ext_resource type="PackedScene" uid="uid://dqlywgv2dvtel" path="res://scenes/items/loot_item.tscn" id="3_is5ow"]
+
+[node name="room1" type="Node2D" groups=["room_ui"]]
+script = ExtResource("1_3t5sg")
+
+[node name="Nicole" type="Node2D" parent="."]
+position = Vector2(290, 314)
+
+[node name="Sprite2D" type="Sprite2D" parent="Nicole"]
+position = Vector2(0, 0)
+scale = Vector2(0.13828126, 0.13177083)
+texture = ExtResource("2_4ikea")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="TimeLabel" type="Label" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -52.0
+offset_right = -16.0
+offset_bottom = -16.0
+horizontal_alignment = 2
+
+[node name="BagButton" type="Button" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 116.0
+offset_top = -84.0
+offset_right = 224.0
+offset_bottom = -20.0
+text = "Bag"
+
+[node name="InventoryPanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -110.0
+offset_right = 380.0
+offset_bottom = 110.0
+
+[node name="SlotsGrid" type="GridContainer" parent="UI/InventoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="CauldronButton" type="Button" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -80.0
+offset_right = 104.0
+offset_bottom = -20.0
+text = "Котёл
+"
+
+[node name="CauldronPanel" type="Panel" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -220.0
+offset_right = 440.0
+offset_bottom = 220.0
+
+[node name="CauldronBagGrid" type="GridContainer" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 604.0
+offset_bottom = 424.0
+columns = 3
+
+[node name="SelectedLabel" type="Label" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 16.0
+offset_right = 864.0
+offset_bottom = 132.0
+autowrap_mode = 3
+
+[node name="BrewButton" type="Button" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 148.0
+offset_right = 864.0
+offset_bottom = 198.0
+text = "Сварить!"
+
+[node name="ResultLabel" type="Label" parent="UI/CauldronPanel"]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 210.0
+offset_right = 864.0
+offset_bottom = 424.0
+autowrap_mode = 3
+
+[node name="LootItem" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 55.0
+offset_top = 90.0
+offset_right = 127.0
+offset_bottom = 162.0
+item_id = "ing_plant_fire"
+
+[node name="LootItem2" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 410.0
+offset_top = 90.0
+offset_right = 482.0
+offset_bottom = 162.0
+item_id = "ing_plant_acid"
+
+[node name="LootItem3" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 670.0
+offset_top = 90.0
+offset_right = 742.0
+offset_bottom = 162.0
+item_id = "ing_plant_cold"
+
+[node name="LootItem4" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 1020.0
+offset_top = 90.0
+offset_right = 1092.0
+offset_bottom = 162.0
+item_id = "ing_plant_boom"
+
+[node name="LootItem5" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 55.0
+offset_top = 245.0
+offset_right = 127.0
+offset_bottom = 317.0
+item_id = "ing_mush_fire"
+
+[node name="LootItem6" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 410.0
+offset_top = 245.0
+offset_right = 482.0
+offset_bottom = 317.0
+item_id = "ing_mush_acid"
+
+[node name="LootItem7" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 670.0
+offset_top = 245.0
+offset_right = 742.0
+offset_bottom = 317.0
+item_id = "ing_mush_cold"
+
+[node name="LootItem8" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 1020.0
+offset_top = 245.0
+offset_right = 1092.0
+offset_bottom = 317.0
+item_id = "ing_mush_boom"
+
+[node name="LootItem9" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 55.0
+offset_top = 400.0
+offset_right = 127.0
+offset_bottom = 472.0
+item_id = "ing_body_fire"
+
+[node name="LootItem10" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 410.0
+offset_top = 400.0
+offset_right = 482.0
+offset_bottom = 472.0
+item_id = "ing_body_acid"
+
+[node name="LootItem11" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 670.0
+offset_top = 400.0
+offset_right = 742.0
+offset_bottom = 472.0
+item_id = "ing_body_cold"
+
+[node name="LootItem12" parent="." instance=ExtResource("3_is5ow")]
+offset_left = 1020.0
+offset_top = 400.0
+offset_right = 1092.0
+offset_bottom = 472.0
+item_id = "ing_body_boom"

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqlywgv2dvtel"]
+
+[ext_resource type="Texture2D" uid="uid://bx40bofn7yy27" path="res://assets/ui/icon.svg" id="1_p6cb5"]
+[ext_resource type="Script" uid="uid://cfwnheea4sdwg" path="res://scripts/items/loot_item.gd" id="2_ow21m"]
+
+[node name="LootItem" type="TextureButton"]
+offset_right = 40.0
+offset_bottom = 40.0
+ignore_texture_size = true
+stretch_mode = 0
+texture_normal = ExtResource("1_p6cb5")
+script = ExtResource("2_ow21m")

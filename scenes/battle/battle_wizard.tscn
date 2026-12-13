@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle/battle.tscn" id="1_battle"]
+[ext_resource type="Script" path="res://scripts/battle/golem_wizard_animation.gd" id="2_wizard_animation"]
+
+[node name="BattleWizard" instance=ExtResource("1_battle")]
+enemy_variant = "wizard"
+
+[node name="GolemSprite" parent="GolemPanel" index="0"]
+script = ExtResource("2_wizard_animation")

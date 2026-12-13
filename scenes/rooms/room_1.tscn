@@ -1,0 +1,284 @@
+[gd_scene format=3 uid="uid://vtxk01ohkyyq"]
+
+[ext_resource type="Script" uid="uid://bwh6xymksa5fy" path="res://scripts/rooms/room_1.gd" id="1_3t5sg"]
+[ext_resource type="Texture2D" uid="uid://dvbvtfcsari4a" path="res://assets/animations/Nikol/Nikol_khodba1.png" id="2_4ikea"]
+[ext_resource type="PackedScene" uid="uid://dqlywgv2dvtel" path="res://scenes/items/loot_item.tscn" id="3_is5ow"]
+[ext_resource type="Texture2D" uid="uid://blm6kmruwugsw" path="res://assets/background/Джем фон пол.png" id="4_floor_background"]
+[ext_resource type="Texture2D" uid="uid://b8bphsxh1yljj" path="res://assets/background/Джем фон стена.png" id="5_wall_background"]
+[ext_resource type="Texture2D" uid="uid://dd7efcheyh6fv" path="res://assets/potions/cauldron.jpg" id="6_cauldron_icon"]
+
+[node name="room1" type="Node2D" unique_id=1617630234 groups=["room_ui"]]
+script = ExtResource("1_3t5sg")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=2055289469]
+layer = -1
+
+[node name="Floor" type="TextureRect" parent="BackgroundLayer" unique_id=1603819007]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_floor_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wall" type="TextureRect" parent="BackgroundLayer" unique_id=1369056795]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_wall_background")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nicole" type="Node2D" parent="." unique_id=1658296725]
+position = Vector2(290, 430)
+
+[node name="Sprite2D" type="Sprite2D" parent="Nicole" unique_id=1693268659]
+position = Vector2(0, -100)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_4ikea")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=4592993]
+
+[node name="TimeLabel" type="Label" parent="UI" unique_id=1514759456]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -52.0
+offset_right = -16.0
+offset_bottom = -16.0
+horizontal_alignment = 2
+
+[node name="BagButton" type="Button" parent="UI" unique_id=594732288]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 108.0
+offset_top = -94.0
+offset_right = 184.0
+offset_bottom = -18.0
+
+[node name="BattleButton" type="Button" parent="UI" unique_id=1047900241]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -127.0
+offset_top = -349.0
+offset_right = 61.0
+offset_bottom = -289.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = 1.5707964
+pivot_offset = Vector2(94, 30)
+text = "Идти дальше"
+
+[node name="ReturnPotionButton" type="Button" parent="UI" unique_id=1604716412]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 192.0
+offset_top = -94.0
+offset_right = 426.0
+offset_bottom = -18.0
+text = "Зелье возврата"
+
+[node name="InventoryPanel" type="Panel" parent="UI" unique_id=93807121]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -160.0
+offset_right = 380.0
+offset_bottom = 160.0
+
+[node name="SlotsGrid" type="GridContainer" parent="UI/InventoryPanel" unique_id=170050662]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="ReturnPotionSlot" type="Button" parent="UI/InventoryPanel" unique_id=1130776842]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 258.0
+offset_right = 746.0
+offset_bottom = 306.0
+text = "Зелье возврата ∞
+К началу уровня"
+
+[node name="CauldronButton" type="Button" parent="UI" unique_id=1067330351]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -94.0
+offset_right = 100.0
+offset_bottom = -18.0
+tooltip_text = "Открыть котёл"
+
+[node name="CauldronIcon" type="TextureRect" parent="UI/CauldronButton" unique_id=1228656670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_cauldron_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CauldronPanel" type="Panel" parent="UI" unique_id=567948248]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -220.0
+offset_right = 440.0
+offset_bottom = 220.0
+
+[node name="CauldronBagGrid" type="GridContainer" parent="UI/CauldronPanel" unique_id=1444679710]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 52.0
+offset_right = 604.0
+offset_bottom = 424.0
+columns = 3
+
+[node name="SelectedLabel" type="Label" parent="UI/CauldronPanel" unique_id=740399884]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 16.0
+offset_right = 864.0
+offset_bottom = 132.0
+autowrap_mode = 3
+
+[node name="BrewButton" type="Button" parent="UI/CauldronPanel" unique_id=2021607623]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 148.0
+offset_right = 864.0
+offset_bottom = 198.0
+text = "Сварить!"
+
+[node name="ResultLabel" type="Label" parent="UI/CauldronPanel" unique_id=1190111109]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 210.0
+offset_right = 864.0
+offset_bottom = 424.0
+autowrap_mode = 3
+
+[node name="LootItem" parent="." unique_id=1226537204 instance=ExtResource("3_is5ow")]
+offset_left = 250.0
+offset_top = 220.0
+offset_right = 322.0
+offset_bottom = 292.0
+
+[node name="LootItem2" parent="." unique_id=774773384 instance=ExtResource("3_is5ow")]
+offset_left = 470.0
+offset_top = 220.0
+offset_right = 542.0
+offset_bottom = 292.0
+item_id = "ing_plant_acid"
+
+[node name="LootItem3" parent="." unique_id=929152719 instance=ExtResource("3_is5ow")]
+offset_left = 690.0
+offset_top = 220.0
+offset_right = 762.0
+offset_bottom = 292.0
+item_id = "ing_plant_cold"
+
+[node name="LootItem4" parent="." unique_id=274385694 instance=ExtResource("3_is5ow")]
+offset_left = 930.0
+offset_top = 220.0
+offset_right = 1002.0
+offset_bottom = 292.0
+item_id = "ing_plant_boom"
+
+[node name="LootItem5" parent="." unique_id=115779654 instance=ExtResource("3_is5ow")]
+offset_left = 250.0
+offset_top = 415.0
+offset_right = 322.0
+offset_bottom = 487.0
+item_id = "ing_mush_fire"
+
+[node name="LootItem6" parent="." unique_id=1285521886 instance=ExtResource("3_is5ow")]
+offset_left = 410.0
+offset_top = 415.0
+offset_right = 482.0
+offset_bottom = 487.0
+item_id = "ing_mush_acid"
+
+[node name="LootItem7" parent="." unique_id=184301788 instance=ExtResource("3_is5ow")]
+offset_left = 670.0
+offset_top = 415.0
+offset_right = 742.0
+offset_bottom = 487.0
+item_id = "ing_mush_cold"
+
+[node name="LootItem8" parent="." unique_id=365101106 instance=ExtResource("3_is5ow")]
+offset_left = 1020.0
+offset_top = 415.0
+offset_right = 1092.0
+offset_bottom = 487.0
+item_id = "ing_mush_boom"
+
+[node name="LootItem9" parent="." unique_id=637666722 instance=ExtResource("3_is5ow")]
+offset_left = 250.0
+offset_top = 488.0
+offset_right = 322.0
+offset_bottom = 560.0
+item_id = "ing_body_fire"
+
+[node name="LootItem10" parent="." unique_id=2102168644 instance=ExtResource("3_is5ow")]
+offset_left = 410.0
+offset_top = 488.0
+offset_right = 482.0
+offset_bottom = 560.0
+item_id = "ing_body_acid"
+
+[node name="LootItem11" parent="." unique_id=469056448 instance=ExtResource("3_is5ow")]
+offset_left = 670.0
+offset_top = 488.0
+offset_right = 742.0
+offset_bottom = 560.0
+item_id = "ing_body_cold"
+
+[node name="LootItem12" parent="." unique_id=639078686 instance=ExtResource("3_is5ow")]
+offset_left = 1020.0
+offset_top = 488.0
+offset_right = 1092.0
+offset_bottom = 560.0
+item_id = "ing_body_boom"
+
+[node name="ReturnPotionDialog" type="ConfirmationDialog" parent="." unique_id=1246625625]
+title = "Зелье возврата"
+dialog_text = "Выпить зелье возврата и вернуться в начало уровня?"
